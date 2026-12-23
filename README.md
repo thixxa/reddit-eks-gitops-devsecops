@@ -1,4 +1,3 @@
-cat > README.md <<'EOF'
 # Reddit EKS GitOps DevSecOps Project
 
 An end-to-end DevSecOps implementation deploying a
@@ -29,4 +28,3 @@ Reddit application on Amazon EKS.
 ## Project Status
 
 🚧 Under Development
-EOF
