@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: minireddit-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: minireddit_user
+      POSTGRES_PASSWORD: minireddit_dev_password
+      POSTGRES_DB: minireddit
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U minireddit_user -d minireddit"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
